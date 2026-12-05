@@ -11,7 +11,7 @@ const NO_STORE = { "Cache-Control": "no-store" };
 function opensInNaverApp(url: string): boolean {
   try {
     const { hostname } = new URL(url);
-    return hostname === "smartstore.naver.com" || hostname === "m.smartstore.naver.com";
+    return ["smartstore.naver.com", "m.smartstore.naver.com", "mkt.shopping.naver.com"].includes(hostname);
   } catch {
     return false;
   }

@@ -132,7 +132,8 @@ export const profile: Profile = {
         cta: "스마트스토어에서 구매하기",
       },
       showStars: true,
-      url: "https://smartstore.naver.com/kickrider/products/13684736019",
+      // 네이버 마케팅 링크(수수료 할인) + 꼬리표. 원래 상품 주소: smartstore.naver.com/kickrider/products/13684736019
+      url: "https://mkt.shopping.naver.com/link/6b1417d5b352e30e8f5b130e?nt_source=site&nt_medium=h01",
       featured: true,
     },
     {
@@ -155,7 +156,8 @@ export const profile: Profile = {
       mark: "naver",
       title: "전체 상품 보기",
       placement: "hidden",
-      url: "https://smartstore.naver.com/kickrider",
+      // 스토어 홈 마케팅 링크 + 꼬리표
+      url: "https://mkt.shopping.naver.com/link/6b1412c227c4f51178abbc4f?nt_source=site&nt_medium=home",
     },
     {
       id: "visit",
@@ -168,7 +170,8 @@ export const profile: Profile = {
     {
       id: "middleback",
       title: "미들백 의자 보러 가기",
-      url: "https://smartstore.naver.com/kickrider/products/13686009028",
+      // 미들백 마케팅 링크 + 꼬리표. 원래 상품 주소: smartstore.naver.com/kickrider/products/13686009028
+      url: "https://mkt.shopping.naver.com/link/6b1417cb0410fb1f95dd4bc3?nt_source=site&nt_medium=m01",
       // 화면에는 '제품·색상 고르기'의 사진으로만 노출
       placement: "hidden",
     },
