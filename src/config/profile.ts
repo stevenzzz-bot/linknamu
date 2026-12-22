@@ -118,13 +118,13 @@ export const profile: Profile = {
     { value: "5년", label: "무상 보증" },
     { value: "125°", label: "자유 틸팅" },
   ],
-  // 스토어 전시 상태 기준(12월). 전시 중지 상품은 linkId 없이 "준비 중"으로만 보여준다 — 전시를 켜면 links 에 추가하고 linkId 를 단다
+  // 상품이 전시 중지되면 linkId 를 지워 "준비 중"으로 바꾼다 (누르면 판매 안 함 화면이 나오므로)
   lineup: [
     { name: "핏", desc: "검정 메쉬", src: "/lineup/mesh.jpg", linkId: "fit" },
-    { name: "듀얼", desc: "나뉜 등받이", src: "/lineup/split.jpg" },
-    { name: "레더", desc: "카멜 가죽", src: "/lineup/camel.jpg" },
-    { name: "릴렉스", desc: "허리 마사지", src: "/lineup/massage.jpg" },
-    { name: "릴렉스 프로", desc: "발받침 + 마사지", src: "/lineup/foot.jpg" },
+    { name: "듀얼", desc: "나뉜 등받이", src: "/lineup/split.jpg", linkId: "dual" },
+    { name: "레더", desc: "카멜 가죽", src: "/lineup/camel.jpg", linkId: "leather" },
+    { name: "릴렉스", desc: "허리 마사지", src: "/lineup/massage.jpg", linkId: "relax" },
+    { name: "릴렉스 프로", desc: "발받침 + 마사지", src: "/lineup/foot.jpg", linkId: "relax-pro" },
   ],
   links: [
     {
@@ -197,6 +197,30 @@ export const profile: Profile = {
       title: "핏 의자 보러 가기",
       // 화면에는 '다른 의자도 있어요' 줄의 사진으로만 노출. 마케팅 링크를 만들면 그 주소로 바꾼다
       url: "https://smartstore.naver.com/kickrider/products/13969392579?nt_source=site&nt_medium=fit",
+      placement: "hidden",
+    },
+    {
+      id: "dual",
+      title: "듀얼 의자 보러 가기",
+      url: "https://smartstore.naver.com/kickrider/products/13969397942?nt_source=site&nt_medium=dual",
+      placement: "hidden",
+    },
+    {
+      id: "leather",
+      title: "레더 의자 보러 가기",
+      url: "https://smartstore.naver.com/kickrider/products/13969397965?nt_source=site&nt_medium=leather",
+      placement: "hidden",
+    },
+    {
+      id: "relax",
+      title: "릴렉스 의자 보러 가기",
+      url: "https://smartstore.naver.com/kickrider/products/13969439878?nt_source=site&nt_medium=relax",
+      placement: "hidden",
+    },
+    {
+      id: "relax-pro",
+      title: "릴렉스 프로 의자 보러 가기",
+      url: "https://smartstore.naver.com/kickrider/products/13969439903?nt_source=site&nt_medium=relax-pro",
       placement: "hidden",
     },
     {
