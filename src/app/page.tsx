@@ -1,10 +1,10 @@
 import ActionList from "@/components/ActionList";
 import Colors from "@/components/Colors";
 import Faq from "@/components/Faq";
-import Hero from "@/components/Hero";
 import Installs from "@/components/Installs";
+import LineUp from "@/components/LineUp";
+import MagazineHero from "@/components/MagazineHero";
 import OfferCard from "@/components/OfferCard";
-import ProfileHeader from "@/components/ProfileHeader";
 import Reviews from "@/components/Reviews";
 import SiteFooter from "@/components/SiteFooter";
 import SocialLinks from "@/components/SocialLinks";
@@ -21,8 +21,16 @@ export default function Home() {
   return (
     <>
       <main className="mx-auto w-full max-w-[480px] px-5 pt-4 sm:pt-10">
-        <Hero hero={profile.hero} />
-        <ProfileHeader name={profile.name} bio={profile.bio} logo={profile.logo} />
+        <MagazineHero
+          name={profile.name}
+          bio={profile.bio}
+          logo={profile.logo}
+          hero={profile.hero}
+          stats={profile.stats}
+          price={offer?.offer ? `${offer.offer.now}부터` : undefined}
+          priceNote={offer?.offer?.shipping}
+        />
+        <LineUp items={profile.lineup} />
         {offer?.offer && (
           <div className="rise mt-7" style={{ "--i": 3 } as React.CSSProperties}>
             <OfferCard link={{ ...offer, offer: offer.offer }} />

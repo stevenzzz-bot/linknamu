@@ -61,6 +61,8 @@ export type Profile = {
   logo: string;
   hero: Img & { label: string };
   stats: { value: string; label: string }[];
+  /** 첫 화면 아래 "LINE UP" 가로 줄 — 하이백 말고 고를 수 있는 의자. linkId 는 links 의 id */
+  lineup: { name: string; src: string; linkId: string }[];
   links: LinkItem[];
   installs: { images: Img[]; caption: string };
   reviews: { tag: string; text: string; author: string; source: string }[];
@@ -103,11 +105,21 @@ export const profile: Profile = {
   name: "나의자랑",
   bio: "오래 앉는 사람을 위한 메쉬 의자",
   logo: "/logo.png",
-  hero: { src: "/hero-wide.jpg", alt: "독서실 통로에 마주 놓인 하이백 메쉬 의자 두 개", label: "NAJ-H01 하이백" },
+  hero: { src: "/hero-gray.jpg", alt: "창가 책상 앞에 놓인 클라우드 그레이 하이백 메쉬 의자", label: "NAJ-H01 하이백" },
   // 프로필 아래 한 줄 요약 ("100대 납품"은 아래 납품 현장 영역에서 보여준다)
   stats: [
     { value: "5년", label: "무상 보증" },
     { value: "125°", label: "자유 틸팅" },
+  ],
+  // 이름은 인스타 「다섯 가지 의자」 카드 기준. 상품 링크를 받으면 linkId 를 그 상품으로 바꾼다
+  lineup: [
+    { name: "미들백 틸", src: "/colors/mid-teal.jpg", linkId: "middleback" },
+    { name: "미들백 블랙", src: "/colors/mid-black.jpg", linkId: "middleback" },
+    { name: "카멜 컬러", src: "/lineup/camel.jpg", linkId: "all-products" },
+    { name: "검정 메쉬", src: "/lineup/mesh.jpg", linkId: "all-products" },
+    { name: "허리 마사지", src: "/lineup/massage.jpg", linkId: "all-products" },
+    { name: "빨강 발받침", src: "/lineup/foot.jpg", linkId: "all-products" },
+    { name: "나뉜 등받이", src: "/lineup/split.jpg", linkId: "all-products" },
   ],
   links: [
     {
