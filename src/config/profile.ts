@@ -64,8 +64,10 @@ export type Profile = {
   /** "다른 의자도 있어요" 가로 줄 — 하이백 말고 고를 수 있는 의자. linkId 는 links 의 id */
   lineup: {
     name: string;
-    /** 이름 아래 작은 설명 (예: 나뉜 등받이) */
+    /** 이름 옆 작은 설명 (예: 나뉜 등받이) */
     desc?: string;
+    /** 사진 위 감성 한 줄 — 인스타 카드에 쓴 문장에서 가져온다 */
+    line: string;
     src: string;
     /** links 의 id. 없으면 누를 수 없고 "준비 중" 으로 보인다 (스토어 전시 중지 상품) */
     linkId?: string;
@@ -120,11 +122,11 @@ export const profile: Profile = {
   ],
   // 상품이 전시 중지되면 linkId 를 지워 "준비 중"으로 바꾼다 (누르면 판매 안 함 화면이 나오므로)
   lineup: [
-    { name: "핏", desc: "검정 메쉬", src: "/lineup/mesh.jpg", linkId: "fit" },
-    { name: "듀얼", desc: "나뉜 등받이", src: "/lineup/split.jpg", linkId: "dual" },
-    { name: "레더", desc: "카멜 가죽", src: "/lineup/camel.jpg", linkId: "leather" },
-    { name: "릴렉스", desc: "허리 마사지", src: "/lineup/massage.jpg", linkId: "relax" },
-    { name: "릴렉스 프로", desc: "발받침 + 마사지", src: "/lineup/foot.jpg", linkId: "relax-pro" },
+    { name: "핏", desc: "검정 메쉬", line: "방이 답답해 보일까\n걱정이라면", src: "/lineup/fit.jpg", linkId: "fit" },
+    { name: "듀얼", desc: "나뉜 등받이", line: "등과 허리를\n따로 받쳐 주는", src: "/lineup/dual.jpg", linkId: "dual" },
+    { name: "레더", desc: "카멜 컬러", line: "방 분위기를\n바꾸고 싶다면", src: "/lineup/leather.jpg", linkId: "leather" },
+    { name: "릴렉스", desc: "허리 마사지", line: "오래 앉는 날엔\n허리 받침을", src: "/lineup/relax.jpg", linkId: "relax" },
+    { name: "릴렉스 프로", desc: "발받침 + 마사지", line: "쉴 땐 발까지\n올려두세요", src: "/lineup/relax-pro.jpg", linkId: "relax-pro" },
   ],
   links: [
     {
