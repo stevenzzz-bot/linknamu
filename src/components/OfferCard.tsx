@@ -13,9 +13,6 @@ export default function OfferCard({ link }: { link: LinkItem & { offer: Offer } 
       rel="nofollow noopener noreferrer"
       className="group block rounded-2xl bg-ink px-5 py-5 text-white transition hover:bg-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink motion-reduce:transition-none"
     >
-      <span lang="en" className="mb-1.5 block text-[11px] font-bold tracking-[0.22em] text-point-on-dark">
-        THE HIGH BACK — TODAY&apos;S PRICE
-      </span>
       <span className="flex items-baseline justify-between gap-3">
         <span className="title text-lg font-bold leading-snug">{o.name}</span>
         <span className="flex-none text-sm text-white/75">

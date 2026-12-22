@@ -39,8 +39,6 @@ export type LinkItem = {
   placement?: "card" | "grid" | "hidden";
   /** 3열 버튼에 쓰는 짧은 이름 */
   short?: string;
-  /** 줄 목록에서 제목 아래 보이는 영어 한 줄 */
-  en?: string;
   /** 있으면 설명 앞에 ★★★★★ 표시 (--point 색) */
   showStars?: boolean;
 };
@@ -179,7 +177,6 @@ export const profile: Profile = {
       mark: "quote",
       placement: "grid",
       short: "대량 견적",
-      en: "For classrooms, offices and teams.",
       title: "학원·사무실 대량 견적",
       url: "https://mychairkr.netlify.app",
     },
@@ -196,7 +193,6 @@ export const profile: Profile = {
       mark: "naver-map",
       placement: "grid",
       short: "매장 방문",
-      en: "Come by and take a seat.",
       title: "수원 매장에서 앉아보기",
       url: `https://map.naver.com/p/search/${encodeURIComponent(STORE_ADDRESS)}`,
     },

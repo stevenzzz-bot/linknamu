@@ -72,9 +72,9 @@ export default function Colors({ products }: { products: Profile["products"] }) 
   if (products.length === 0) return null;
   return (
     <section className="mt-16" aria-labelledby="colors-title">
-      <SectionTitle id="colors-title" en="SIGNATURE — MY CHAIR, MY PRIDE" sub="색을 눌러 내 방에 맞춰 보세요">
-        나의자랑의 대표 의자
-      </SectionTitle>
+      <p lang="en" className="reveal mb-2 text-[12px] font-bold tracking-[0.22em] text-point">SIGNATURE — MY CHAIR, MY PRIDE</p>
+      <SectionTitle id="colors-title">나의자랑의 대표 의자</SectionTitle>
+      <p className="reveal mt-1.5 text-[15px] text-muted">색을 눌러 내 방에 맞춰 보세요</p>
       <ul className="mt-5 grid grid-cols-2 gap-x-3 gap-y-6">
         {products.map((p) => (
           <ProductPick key={p.name} p={p} />

@@ -8,11 +8,9 @@ export default function Reviews({ photos = [] }: { photos?: Profile["photoReview
   if (photos.length === 0) return null;
   return (
     <section className="mt-16" aria-labelledby="reviews-title">
-      <div className="flex items-end justify-between gap-3">
-        <SectionTitle id="reviews-title" en="REVIEWS — REAL WORDS">
-          먼저 앉아 본 분들의 이야기
-        </SectionTitle>
-        <span className="flex-none pb-0.5 text-sm text-muted">
+      <div className="flex items-baseline justify-between gap-3">
+        <SectionTitle id="reviews-title">구매자 리뷰</SectionTitle>
+        <span className="flex-none text-sm text-muted">
           <Stars label="별점 5점 만점에 4.9점" className="mr-1 text-point" />
           4.9
         </span>
@@ -26,7 +24,7 @@ export default function Reviews({ photos = [] }: { photos?: Profile["photoReview
             <div className="relative aspect-square overflow-hidden rounded-xl bg-placeholder">
               <Image src={p.src} alt="구매자가 찍은 의자 사진" fill sizes="200px" className="object-cover" />
             </div>
-            <p className="mt-2.5 line-clamp-2 text-[15px] leading-snug text-heading">“{p.text}”</p>
+            <p className="mt-2.5 line-clamp-2 text-[15px] leading-snug text-heading">{p.text}</p>
             <p className="mt-1 text-[13px] text-muted">{p.meta}</p>
           </li>
         ))}
