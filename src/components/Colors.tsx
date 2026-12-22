@@ -19,7 +19,7 @@ function ProductPick({ p }: { p: Product }) {
         rel="nofollow noopener noreferrer"
         className="group block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
       >
-        <span className="relative block aspect-[4/5] overflow-hidden rounded-2xl bg-placeholder">
+        <span className="relative block aspect-[4/5] overflow-hidden rounded-brand bg-placeholder">
           {p.colors.map((col, k) => (
             <Image
               key={col.src}
@@ -30,16 +30,23 @@ function ProductPick({ p }: { p: Product }) {
               className={`object-cover transition-opacity duration-300 motion-reduce:transition-none ${k === i ? "opacity-100" : "opacity-0"}`}
             />
           ))}
-          <span className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/5 to-transparent" aria-hidden="true" />
-          <span className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-black/30 to-transparent" aria-hidden="true" />
-          <span lang="en" className="absolute left-3 top-3 text-[12px] font-extrabold tracking-[0.16em] text-white" aria-hidden="true">
+          <span
+            className="absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-black/75 to-black/0"
+            aria-hidden="true"
+          />
+          <span
+            className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-black/30 to-transparent"
+            aria-hidden="true"
+          />
+          <span
+            lang="en"
+            className="absolute left-3 top-3 text-[12px] font-extrabold tracking-[0.16em] text-white"
+            aria-hidden="true"
+          >
             {p.en}
           </span>
           <span className="absolute inset-x-3 bottom-3 text-white">
-            <span lang="en" className="block font-serif text-[12.5px] italic leading-snug text-white/85">
-              {p.enLine}
-            </span>
-            <span className="mt-1 block whitespace-pre-line text-[15px] font-bold leading-snug">{p.line}</span>
+            <span className="block whitespace-pre-line text-[15px] font-bold leading-snug">{p.line}</span>
           </span>
         </span>
         <span className="mt-3 block text-lg font-extrabold leading-tight text-heading">{p.name}</span>
@@ -71,8 +78,7 @@ function ProductPick({ p }: { p: Product }) {
 export default function Colors({ products }: { products: Profile["products"] }) {
   if (products.length === 0) return null;
   return (
-    <section className="mt-16" aria-labelledby="colors-title">
-      <p lang="en" className="reveal mb-2 text-[12px] font-bold tracking-[0.22em] text-point">SIGNATURE — MY CHAIR, MY PRIDE</p>
+    <section className="mt-14" aria-labelledby="colors-title">
       <SectionTitle id="colors-title">나의자랑의 대표 의자</SectionTitle>
       <p className="reveal mt-1.5 text-[15px] text-muted">색을 눌러 내 방에 맞춰 보세요</p>
       <ul className="mt-5 grid grid-cols-2 gap-x-3 gap-y-6">

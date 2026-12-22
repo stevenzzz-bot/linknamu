@@ -9,7 +9,7 @@ export default function Faq({ faq }: { faq: Profile["faq"] }) {
       <SectionTitle id="faq-title">자주 묻는 질문</SectionTitle>
       <div className="mt-4 grid gap-2">
         {faq.map((item) => (
-          <details key={item.q} className="reveal group rounded-2xl border border-line bg-surface px-5 py-4">
+          <details key={item.q} className="reveal group rounded-brand border border-line bg-surface px-5 py-4">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-bold [&::-webkit-details-marker]:hidden">
               <span className="title">{item.q}</span>
               <svg

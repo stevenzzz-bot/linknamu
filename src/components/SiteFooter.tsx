@@ -6,10 +6,10 @@ type Props = { contact: Profile["contact"]; business: Profile["business"] };
 /** 하단: 전화 버튼 · 이메일 · 사업자 정보 */
 export default function SiteFooter({ contact, business }: Props) {
   return (
-    <footer className="mx-auto w-full max-w-[480px] px-4 pb-10 pt-6">
+    <footer className="mx-auto w-full max-w-[480px] px-5 pb-10 pt-14">
       <a
         href={`tel:${contact.phone}`}
-        className="flex min-h-[56px] items-center justify-center gap-2 rounded-2xl border border-ink bg-surface px-4 py-3 font-semibold text-ink transition hover:bg-ink hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        className="flex min-h-[56px] items-center justify-center gap-2 rounded-brand border border-line bg-surface px-4 py-3 font-semibold text-ink transition hover:bg-ink hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
       >
         <Icon name="phone" className="h-5 w-5" />
         <span>전화 상담 {contact.phoneLabel}</span>

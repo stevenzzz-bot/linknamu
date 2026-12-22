@@ -7,7 +7,7 @@ import type { Profile } from "@/config/profile";
 export default function Reviews({ photos = [] }: { photos?: Profile["photoReviews"] }) {
   if (photos.length === 0) return null;
   return (
-    <section className="mt-16" aria-labelledby="reviews-title">
+    <section className="mt-14" aria-labelledby="reviews-title">
       <div className="flex items-baseline justify-between gap-3">
         <SectionTitle id="reviews-title">구매자 리뷰</SectionTitle>
         <span className="flex-none text-sm text-muted">
@@ -21,7 +21,7 @@ export default function Reviews({ photos = [] }: { photos?: Profile["photoReview
       >
         {photos.map((p) => (
           <li key={p.src} className="w-[200px] flex-none snap-start">
-            <div className="relative aspect-square overflow-hidden rounded-xl bg-placeholder">
+            <div className="relative aspect-square overflow-hidden rounded-brand bg-placeholder">
               <Image src={p.src} alt="구매자가 찍은 의자 사진" fill sizes="200px" className="object-cover" />
             </div>
             <p className="mt-2.5 line-clamp-2 text-[15px] leading-snug text-heading">{p.text}</p>

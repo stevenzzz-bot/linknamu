@@ -60,7 +60,7 @@ export default function ShipTimer({ arrival }: { arrival: string }) {
       <span className="flex items-baseline justify-between gap-3">
         <span className="text-[15px] font-semibold text-white">{label}</span>
         {today && s && (
-          <span className="text-xl font-extrabold tabular-nums tracking-[-0.01em] text-point-on-dark">
+          <span className="text-xl font-extrabold tabular-nums tracking-[-0.01em] text-white">
             {pad(Math.floor(s.left / 3600))}:{pad(Math.floor((s.left % 3600) / 60))}:{pad(s.left % 60)}
           </span>
         )}

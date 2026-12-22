@@ -72,8 +72,6 @@ export type Profile = {
     line: string;
     /** 사진 왼쪽 위 영어 이름 (예: FIT) */
     en: string;
-    /** 한 줄 위의 영어 감성 문구 */
-    enLine: string;
     src: string;
     /** links 의 id. 없으면 누를 수 없고 "준비 중" 으로 보인다 (스토어 전시 중지 상품) */
     linkId?: string;
@@ -93,8 +91,6 @@ export type Profile = {
     desc: string;
     /** 사진 왼쪽 위 영어 이름 */
     en: string;
-    /** 사진 아래쪽 영어 감성 문구 */
-    enLine: string;
     /** 사진 아래쪽 한국어 감성 한 줄 (인스타 카드 문장에서) */
     line: string;
     linkId: string;
@@ -134,11 +130,11 @@ export const profile: Profile = {
   ],
   // 상품이 전시 중지되면 linkId 를 지워 "준비 중"으로 바꾼다 (누르면 판매 안 함 화면이 나오므로)
   lineup: [
-    { name: "핏", en: "FIT", enLine: "Light, airy, never in the way.", desc: "검정 메쉬", line: "방이 답답해 보일까\n걱정이라면", src: "/lineup/fit.jpg", linkId: "fit" },
-    { name: "듀얼", en: "DUAL", enLine: "Support, in two parts.", desc: "나뉜 등받이", line: "등과 허리를\n따로 받쳐 주는", src: "/lineup/dual.jpg", linkId: "dual" },
-    { name: "레더", en: "LEATHER", enLine: "A warm color for your room.", desc: "카멜 컬러", line: "방 분위기를\n바꾸고 싶다면", src: "/lineup/leather.jpg", linkId: "leather" },
-    { name: "릴렉스", en: "RELAX", enLine: "For the long days at your desk.", desc: "허리 마사지", line: "오래 앉는 날엔\n허리 받침을", src: "/lineup/relax.jpg", linkId: "relax" },
-    { name: "릴렉스 프로", en: "RELAX PRO", enLine: "Put your feet up.", desc: "발받침 + 마사지", line: "쉴 땐 발까지\n올려두세요", src: "/lineup/relax-pro.jpg", linkId: "relax-pro" },
+    { name: "핏", en: "FIT", desc: "검정 메쉬", line: "방이 답답해 보일까\n걱정이라면", src: "/lineup/fit.jpg", linkId: "fit" },
+    { name: "듀얼", en: "DUAL", desc: "나뉜 등받이", line: "등과 허리를\n따로 받쳐 주는", src: "/lineup/dual.jpg", linkId: "dual" },
+    { name: "레더", en: "LEATHER", desc: "카멜 컬러", line: "방 분위기를\n바꾸고 싶다면", src: "/lineup/leather.jpg", linkId: "leather" },
+    { name: "릴렉스", en: "RELAX", desc: "허리 마사지", line: "오래 앉는 날엔\n허리 받침을", src: "/lineup/relax.jpg", linkId: "relax" },
+    { name: "릴렉스 프로", en: "RELAX PRO", desc: "발받침 + 마사지", line: "쉴 땐 발까지\n올려두세요", src: "/lineup/relax-pro.jpg", linkId: "relax-pro" },
   ],
   links: [
     {
@@ -321,7 +317,7 @@ export const profile: Profile = {
       name: "하이백",
       desc: "헤드레스트 · 오래 앉는 분께",
       en: "HIGH BACK",
-      enLine: "Made for the long hours.",
+     
       line: "매일 앉는 의자니까,\n내 몸에 맞게",
       linkId: "highback",
       colors: [
@@ -333,7 +329,7 @@ export const profile: Profile = {
       name: "미들백",
       desc: "가볍고 깔끔하게 · 학원·독서실 납품 모델",
       en: "MIDDLE BACK",
-      enLine: "Light and easy, anywhere.",
+     
       line: "가볍고 깔끔하게,\n어디에 두어도",
       linkId: "middleback",
       colors: [

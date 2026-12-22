@@ -6,7 +6,7 @@ type Item = Profile["lineup"][number];
 
 function Card({ it, n }: { it: Item; n: number }) {
   return (
-    <span className="relative block aspect-[4/5] overflow-hidden rounded-2xl bg-placeholder">
+    <span className="relative block aspect-[4/5] overflow-hidden rounded-brand bg-placeholder">
       <Image
         src={it.src}
         alt={`${it.name} 의자`}
@@ -14,18 +14,25 @@ function Card({ it, n }: { it: Item; n: number }) {
         sizes="220px"
         className="object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
       />
-      <span className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" aria-hidden="true" />
-      <span className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/35 to-transparent" aria-hidden="true" />
+      <span
+        className="absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-black/75 to-black/0"
+        aria-hidden="true"
+      />
+      <span
+        className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/35 to-transparent"
+        aria-hidden="true"
+      />
       <span className="absolute left-4 top-3.5 flex items-baseline gap-2 text-white" aria-hidden="true">
         <span className="text-[11px] font-semibold tabular-nums text-white/70">{String(n).padStart(2, "0")}</span>
         <span className="text-[13px] font-extrabold tracking-[0.18em]">{it.en}</span>
       </span>
       {!it.linkId && (
-        <span className="absolute right-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-bold text-heading">준비 중</span>
+        <span className="absolute right-3 top-3 rounded-brand bg-white px-2.5 py-1 text-[11px] font-bold text-heading">
+          준비 중
+        </span>
       )}
       <span className="absolute inset-x-4 bottom-4 text-white">
-        <span lang="en" className="block font-serif text-[14px] italic leading-snug text-white/85">{it.enLine}</span>
-        <span className="mt-1.5 block whitespace-pre-line text-[17px] font-bold leading-snug">{it.line}</span>
+        <span className="block whitespace-pre-line text-[17px] font-bold leading-snug">{it.line}</span>
         <span className="mt-2 flex items-center gap-1.5 text-[13px] text-white/80">
           <b className="font-bold text-white">{it.name}</b>
           {it.desc && <span>· {it.desc}</span>}
@@ -39,8 +46,7 @@ function Card({ it, n }: { it: Item; n: number }) {
 export default function LineUp({ items }: { items: Profile["lineup"] }) {
   if (items.length === 0) return null;
   return (
-    <section className="mt-16" aria-labelledby="lineup-title">
-      <p lang="en" className="reveal mb-2 text-[12px] font-bold tracking-[0.22em] text-point">LINE UP — FIND YOUR CHAIR</p>
+    <section className="mt-14" aria-labelledby="lineup-title">
       <SectionTitle id="lineup-title">다섯 가지 중에, 내 의자는?</SectionTitle>
       <p className="reveal mt-1.5 text-[15px] text-muted">같은 자리여도 어울리는 의자는 다르니까</p>
       <ul className="reveal -mx-5 mt-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
@@ -52,7 +58,7 @@ export default function LineUp({ items }: { items: Profile["lineup"] }) {
                 target="_blank"
                 rel="nofollow noopener noreferrer"
                 aria-label={`${it.name} 의자 보러 가기`}
-                className="group block rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                className="group block rounded-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
               >
                 <Card it={it} n={i + 1} />
               </a>

@@ -4,6 +4,9 @@ const config: Config = {
   content: ["./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
+      borderRadius: {
+        brand: "var(--radius)",
+      },
       colors: {
         bg: "var(--bg)",
         surface: "var(--surface)",

@@ -25,7 +25,7 @@ export default function Home() {
         <Hero hero={profile.hero} />
         <ProfileHeader name={profile.name} bio={profile.bio} logo={profile.logo} />
         {offer?.offer && (
-          <div className="rise mt-7" style={{ "--i": 3 } as React.CSSProperties}>
+          <div className="rise mt-5" style={{ "--i": 3 } as React.CSSProperties}>
             <OfferCard link={{ ...offer, offer: offer.offer }} />
           </div>
         )}

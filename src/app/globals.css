@@ -13,7 +13,8 @@
   --point: #c96a2c; /* 테라코타 — 흰 카드 위 큰 숫자 대비 3:1 이상 */
   --placeholder: #e4e0da; /* 이미지 없을 때 자리표시 */
   --rule: #c9c2b8; /* 섹션 제목 위 짧은 선 */
-  --point-on-dark: #e8955a; /* 어두운 카드 위 가격 강조 (대비 6:1) */
+  --point-on-dark: #e8955a; /* 어두운 카드 위 별점 아이콘 */
+  --radius: 12px; /* 카드·버튼·사진 모서리 — 이 값 하나만 쓴다 */
 
   /* 브라우저 기본 요소도 브랜드 색으로 */
   accent-color: var(--point);
@@ -41,6 +42,13 @@ h3,
 .title {
   letter-spacing: -0.02em;
   text-wrap: balance;
+}
+
+/* 마지막 줄에 한 글자만 남지 않게 */
+p,
+li,
+span {
+  text-wrap: pretty;
 }
 
 /* ── 모션 ─────────────────────────────────────────────
