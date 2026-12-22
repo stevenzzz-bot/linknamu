@@ -62,7 +62,14 @@ export type Profile = {
   hero: Img & { label: string };
   stats: { value: string; label: string }[];
   /** "다른 의자도 있어요" 가로 줄 — 하이백 말고 고를 수 있는 의자. linkId 는 links 의 id */
-  lineup: { name: string; src: string; linkId: string }[];
+  lineup: {
+    name: string;
+    /** 이름 아래 작은 설명 (예: 나뉜 등받이) */
+    desc?: string;
+    src: string;
+    /** links 의 id. 없으면 누를 수 없고 "준비 중" 으로 보인다 (스토어 전시 중지 상품) */
+    linkId?: string;
+  }[];
   links: LinkItem[];
   installs: { images: Img[]; caption: string };
   reviews: { tag: string; text: string; author: string; source: string }[];
@@ -111,13 +118,13 @@ export const profile: Profile = {
     { value: "5년", label: "무상 보증" },
     { value: "125°", label: "자유 틸팅" },
   ],
-  // 이름은 인스타 「다섯 가지 의자」 카드 기준. 상품 링크를 받으면 linkId 를 그 상품으로 바꾼다
+  // 스토어 전시 상태 기준(12월). 전시 중지 상품은 linkId 없이 "준비 중"으로만 보여준다 — 전시를 켜면 links 에 추가하고 linkId 를 단다
   lineup: [
-    { name: "카멜 컬러", src: "/lineup/camel.jpg", linkId: "all-products" },
-    { name: "검정 메쉬", src: "/lineup/mesh.jpg", linkId: "all-products" },
-    { name: "허리 마사지", src: "/lineup/massage.jpg", linkId: "all-products" },
-    { name: "빨강 발받침", src: "/lineup/foot.jpg", linkId: "all-products" },
-    { name: "나뉜 등받이", src: "/lineup/split.jpg", linkId: "all-products" },
+    { name: "핏", desc: "검정 메쉬", src: "/lineup/mesh.jpg", linkId: "fit" },
+    { name: "듀얼", desc: "나뉜 등받이", src: "/lineup/split.jpg" },
+    { name: "레더", desc: "카멜 가죽", src: "/lineup/camel.jpg" },
+    { name: "릴렉스", desc: "허리 마사지", src: "/lineup/massage.jpg" },
+    { name: "릴렉스 프로", desc: "발받침 + 마사지", src: "/lineup/foot.jpg" },
   ],
   links: [
     {
@@ -183,6 +190,13 @@ export const profile: Profile = {
       // 미들백 마케팅 링크 + 꼬리표. 원래 상품 주소: smartstore.naver.com/kickrider/products/13686009028
       url: "https://mkt.shopping.naver.com/link/6b1417cb0410fb1f95dd4bc3?nt_source=site&nt_medium=m01",
       // 화면에는 '제품·색상 고르기'의 사진으로만 노출
+      placement: "hidden",
+    },
+    {
+      id: "fit",
+      title: "핏 의자 보러 가기",
+      // 화면에는 '다른 의자도 있어요' 줄의 사진으로만 노출. 마케팅 링크를 만들면 그 주소로 바꾼다
+      url: "https://smartstore.naver.com/kickrider/products/13969392579?nt_source=site&nt_medium=fit",
       placement: "hidden",
     },
     {
