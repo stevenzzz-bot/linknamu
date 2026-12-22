@@ -3,6 +3,7 @@ import Colors from "@/components/Colors";
 import Faq from "@/components/Faq";
 import Hero from "@/components/Hero";
 import Installs from "@/components/Installs";
+import LineUp from "@/components/LineUp";
 import OfferCard from "@/components/OfferCard";
 import ProfileHeader from "@/components/ProfileHeader";
 import Reviews from "@/components/Reviews";
@@ -31,6 +32,7 @@ export default function Home() {
         <ActionList kakao={kakao} rows={rows} video={profile.video} videoLink={videoLink} />
         <Reviews photos={profile.photoReviews} />
         <Colors products={profile.products} />
+        <LineUp items={profile.lineup} />
         <Installs installs={profile.installs} />
         <Faq faq={profile.faq} />
         <SocialLinks socials={socials} />

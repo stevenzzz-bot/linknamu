@@ -61,6 +61,8 @@ export type Profile = {
   logo: string;
   hero: Img & { label: string };
   stats: { value: string; label: string }[];
+  /** "다른 의자도 있어요" 가로 줄 — 하이백 말고 고를 수 있는 의자. linkId 는 links 의 id */
+  lineup: { name: string; src: string; linkId: string }[];
   links: LinkItem[];
   installs: { images: Img[]; caption: string };
   reviews: { tag: string; text: string; author: string; source: string }[];
@@ -108,6 +110,14 @@ export const profile: Profile = {
   stats: [
     { value: "5년", label: "무상 보증" },
     { value: "125°", label: "자유 틸팅" },
+  ],
+  // 이름은 인스타 「다섯 가지 의자」 카드 기준. 상품 링크를 받으면 linkId 를 그 상품으로 바꾼다
+  lineup: [
+    { name: "카멜 컬러", src: "/lineup/camel.jpg", linkId: "all-products" },
+    { name: "검정 메쉬", src: "/lineup/mesh.jpg", linkId: "all-products" },
+    { name: "허리 마사지", src: "/lineup/massage.jpg", linkId: "all-products" },
+    { name: "빨강 발받침", src: "/lineup/foot.jpg", linkId: "all-products" },
+    { name: "나뉜 등받이", src: "/lineup/split.jpg", linkId: "all-products" },
   ],
   links: [
     {
