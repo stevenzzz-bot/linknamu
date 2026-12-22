@@ -13,8 +13,16 @@ export default function OfferCard({ link }: { link: LinkItem & { offer: Offer } 
       rel="nofollow noopener noreferrer"
       className="group block rounded-2xl bg-ink px-5 py-5 text-white transition hover:bg-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink motion-reduce:transition-none"
     >
+      {o.badge && (
+        <span className="mb-2.5 inline-flex items-center gap-1 rounded-full bg-point-on-dark px-2.5 py-1 text-[13px] font-extrabold text-[#1d140e]">
+          <svg viewBox="0 0 20 20" className="h-3.5 w-3.5" fill="currentColor" aria-hidden="true">
+            <path d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.6L10 14.7l-5.1 2.7 1-5.6-4.1-4 5.7-.8z" />
+          </svg>
+          {o.badge}
+        </span>
+      )}
       <span className="flex items-baseline justify-between gap-3">
-        <span className="title text-lg font-bold leading-snug">{o.name}</span>
+        <span className="title text-[22px] font-extrabold leading-snug">{o.name}</span>
         <span className="flex-none text-sm text-white/75">
           <svg viewBox="0 0 20 20" className="mr-1 inline h-[1em] w-[1em] align-[-0.125em] text-point-on-dark" fill="currentColor" aria-hidden="true">
             <path d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.6L10 14.7l-5.1 2.7 1-5.6-4.1-4 5.7-.8z" />

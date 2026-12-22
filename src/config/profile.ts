@@ -19,6 +19,8 @@ export type LinkItem = {
   /** 대표 상품 카드(할인가·혜택·구매 버튼). 있으면 featured 카드가 이 모양으로 그려진다 */
   offer?: {
     name: string;
+    /** 이름 위 작은 강조 표시 (예: 베스트셀러) */
+    badge?: string;
     was: string;
     discount: string;
     now: string;
@@ -124,7 +126,7 @@ export const profile: Profile = {
   name: "나의자랑",
   bio: "오래 앉는 사람을 위한 메쉬 의자",
   logo: "/logo.png",
-  hero: { src: "/hero-highback.jpg", alt: "그림이 걸린 벽 앞에 놓인 그레이 하이백 메쉬 의자", label: "NAJ-H01 하이백" },
+  hero: { src: "/hero-highback.jpg", alt: "그림이 걸린 벽 앞에 놓인 그레이 하이백 메쉬 의자", label: "하이백" },
   // 프로필 아래 한 줄 요약 ("100대 납품"은 아래 납품 현장 영역에서 보여준다)
   stats: [
     { value: "5년", label: "무상 보증" },
@@ -148,7 +150,9 @@ export const profile: Profile = {
       // 스마트스토어 상품 화면 기준: 정상가 155,000원, 즉시할인 49%(-76,200원) → 판매가 78,800원, 배송비 무료
       // 리뷰·구매 적립 최대 5,788원 → 체감가 73,012원 (리뷰 작성 조건 충족 시)
       offer: {
-        name: "NAJ-H01 하이백 메쉬 의자",
+        name: "하이백 메쉬 의자",
+        // 사장님 요청으로 베스트셀러 표시 (스토어 판매 기준이 바뀌면 지운다)
+        badge: "베스트셀러",
         was: "155,000원",
         discount: "49%",
         now: "78,800원",
