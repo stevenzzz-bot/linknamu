@@ -10,8 +10,9 @@ type Props = {
 export default function ProfileHeader({ name, bio, logo, stats = [] }: Props) {
   return (
     <header className="rise mt-5" style={{ "--i": 1 } as React.CSSProperties}>
-      <h1>
-        <Image src={logo} alt={name} width={30} height={28} priority className="h-7 w-auto" />
+      <h1 className="flex items-center gap-2">
+        <Image src={logo} alt="" width={30} height={28} priority className="h-7 w-auto" />
+        <span className="text-[22px] font-extrabold leading-none text-heading">{name}</span>
       </h1>
       <p className="mt-3 text-[17px] font-semibold leading-snug text-ink">{bio}</p>
       {stats.length > 0 && (
