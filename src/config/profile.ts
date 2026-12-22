@@ -130,11 +130,11 @@ export const profile: Profile = {
   ],
   // 상품이 전시 중지되면 linkId 를 지워 "준비 중"으로 바꾼다 (누르면 판매 안 함 화면이 나오므로)
   lineup: [
-    { name: "핏", en: "FIT", desc: "검정 메쉬", line: "방이 답답해 보일까\n걱정이라면", src: "/lineup/fit.jpg", linkId: "fit" },
-    { name: "듀얼", en: "DUAL", desc: "나뉜 등받이", line: "등과 허리를\n따로 받쳐 주는", src: "/lineup/dual.jpg", linkId: "dual" },
-    { name: "레더", en: "LEATHER", desc: "카멜 컬러", line: "방 분위기를\n바꾸고 싶다면", src: "/lineup/leather.jpg", linkId: "leather" },
-    { name: "릴렉스", en: "RELAX", desc: "허리 마사지", line: "오래 앉는 날엔\n허리 받침을", src: "/lineup/relax.jpg", linkId: "relax" },
-    { name: "릴렉스 프로", en: "RELAX PRO", desc: "발받침 + 마사지", line: "쉴 땐 발까지\n올려두세요", src: "/lineup/relax-pro.jpg", linkId: "relax-pro" },
+    { name: "핏", en: "FIT", desc: "검정 메쉬", line: "방이 답답해 보일까\n걱정이라면", src: "/lineup/fit-2.jpg", linkId: "fit" },
+    { name: "듀얼", en: "DUAL", desc: "나뉜 등받이", line: "등과 허리를\n따로 받쳐 주는", src: "/lineup/dual-2.jpg", linkId: "dual" },
+    { name: "레더", en: "LEATHER", desc: "카멜 컬러", line: "방 분위기를\n바꾸고 싶다면", src: "/lineup/leather-2.jpg", linkId: "leather" },
+    { name: "릴렉스", en: "RELAX", desc: "허리 마사지", line: "오래 앉는 날엔\n허리 받침을", src: "/lineup/relax-2.jpg", linkId: "relax" },
+    { name: "릴렉스 프로", en: "RELAX PRO", desc: "발받침 + 마사지", line: "쉴 땐 발까지\n올려두세요", src: "/lineup/relax-pro-2.jpg", linkId: "relax-pro" },
   ],
   links: [
     {
