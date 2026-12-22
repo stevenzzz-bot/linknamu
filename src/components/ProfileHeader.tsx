@@ -11,7 +11,7 @@ export default function ProfileHeader({ name, bio, logo, stats = [] }: Props) {
   return (
     <header className="rise mt-5" style={{ "--i": 1 } as React.CSSProperties}>
       <h1>
-        <Image src={logo} alt={name} width={28} height={28} priority className="h-7 w-auto mix-blend-multiply" />
+        <Image src={logo} alt={name} width={30} height={28} priority className="h-7 w-auto" />
       </h1>
       <p className="mt-3 text-[17px] font-semibold leading-snug text-ink">{bio}</p>
       {stats.length > 0 && (

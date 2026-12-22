@@ -121,7 +121,7 @@ export const profile: Profile = {
   siteUrl: "https://mychairkr.vercel.app",
   name: "나의자랑",
   bio: "오래 앉는 사람을 위한 메쉬 의자",
-  logo: "/logo.png",
+  logo: "/logo-mark.png",
   hero: { src: "/hero-wide.jpg", alt: "독서실 통로에 마주 놓인 하이백 메쉬 의자 두 개", label: "하이백" },
   // 프로필 아래 한 줄 요약 ("100대 납품"은 아래 납품 현장 영역에서 보여준다)
   stats: [
