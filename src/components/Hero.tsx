@@ -9,8 +9,8 @@ export default function Hero({ hero }: { hero: Profile["hero"] }) {
         alt={hero.alt}
         sizes="(max-width: 480px) 100vw, 448px"
         priority
-        position="50% 18%"
-        className="aspect-[8/3] rounded-brand"
+        position="50% 50%"
+        className="aspect-video rounded-brand"
       />
     </div>
   );
