@@ -89,6 +89,12 @@ export type Profile = {
   products: {
     name: string;
     desc: string;
+    /** 사진 왼쪽 위 영어 이름 */
+    en: string;
+    /** 사진 아래쪽 영어 감성 문구 */
+    enLine: string;
+    /** 사진 아래쪽 한국어 감성 한 줄 (인스타 카드 문장에서) */
+    line: string;
     linkId: string;
     colors: { name: string; swatch: string; price: string; src: string }[];
   }[];
@@ -310,6 +316,9 @@ export const profile: Profile = {
     {
       name: "하이백",
       desc: "헤드레스트 · 오래 앉는 분께",
+      en: "HIGH BACK",
+      enLine: "Made for the long hours.",
+      line: "매일 앉는 의자니까,\n내 몸에 맞게",
       linkId: "highback",
       colors: [
         { name: "클라우드 그레이", swatch: "#c9ccce", price: "88,800원", src: "/colors/gray.jpg" },
@@ -319,6 +328,9 @@ export const profile: Profile = {
     {
       name: "미들백",
       desc: "가볍고 깔끔하게 · 학원·독서실 납품 모델",
+      en: "MIDDLE BACK",
+      enLine: "Light and easy, anywhere.",
+      line: "가볍고 깔끔하게,\n어디에 두어도",
       linkId: "middleback",
       colors: [
         { name: "미스티 틸", swatch: "#3f8f96", price: "58,000원", src: "/colors/mid-teal.jpg" },
