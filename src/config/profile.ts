@@ -198,31 +198,31 @@ export const profile: Profile = {
       id: "fit",
       title: "핏 의자 보러 가기",
       // 화면에는 '다른 의자도 있어요' 줄의 사진으로만 노출. 마케팅 링크를 만들면 그 주소로 바꾼다
-      url: "https://smartstore.naver.com/kickrider/products/13969392579?nt_source=site&nt_medium=fit",
+      url: "https://smartstore.naver.com/kickrider/products/13969392579?nt_source=site&nt_medium=social&nt_detail=fit",
       placement: "hidden",
     },
     {
       id: "dual",
       title: "듀얼 의자 보러 가기",
-      url: "https://smartstore.naver.com/kickrider/products/13969397942?nt_source=site&nt_medium=dual",
+      url: "https://smartstore.naver.com/kickrider/products/13969397942?nt_source=site&nt_medium=social&nt_detail=dual",
       placement: "hidden",
     },
     {
       id: "leather",
       title: "레더 의자 보러 가기",
-      url: "https://smartstore.naver.com/kickrider/products/13969397965?nt_source=site&nt_medium=leather",
+      url: "https://smartstore.naver.com/kickrider/products/13969397965?nt_source=site&nt_medium=social&nt_detail=leather",
       placement: "hidden",
     },
     {
       id: "relax",
       title: "릴렉스 의자 보러 가기",
-      url: "https://smartstore.naver.com/kickrider/products/13969439878?nt_source=site&nt_medium=relax",
+      url: "https://smartstore.naver.com/kickrider/products/13969439878?nt_source=site&nt_medium=social&nt_detail=relax",
       placement: "hidden",
     },
     {
       id: "relax-pro",
       title: "릴렉스 프로 의자 보러 가기",
-      url: "https://smartstore.naver.com/kickrider/products/13969439903?nt_source=site&nt_medium=relax-pro",
+      url: "https://smartstore.naver.com/kickrider/products/13969439903?nt_source=site&nt_medium=social&nt_detail=relaxpro",
       placement: "hidden",
     },
     {
