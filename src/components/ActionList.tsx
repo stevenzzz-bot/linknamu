@@ -18,11 +18,16 @@ const go = (l: LinkItem) => `/go/${encodeURIComponent(l.id)}`;
 const rowClass =
   "group flex min-h-[56px] w-full items-center gap-3 py-3.5 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
 
-function Row({ title, desc }: { title: string; desc?: string }) {
+function Row({ title, desc, en }: { title: string; desc?: string; en?: string }) {
   return (
     <>
       <span className="min-w-0 flex-1">
         <span className="title block text-[17px] font-bold leading-snug text-heading">{title}</span>
+        {en && (
+          <span lang="en" className="mt-0.5 block font-serif text-[14px] italic leading-snug text-muted">
+            {en}
+          </span>
+        )}
         {desc && <span className="mt-0.5 block text-[15px] leading-snug text-muted">{desc}</span>}
       </span>
       <Icon
@@ -56,14 +61,14 @@ export default function ActionList({ kakao, rows, video, videoLink }: Props) {
         {rows.map((l) => (
           <li key={l.id}>
             <a href={go(l)} target="_blank" rel="nofollow noopener noreferrer" className={rowClass}>
-              <Row title={l.title} />
+              <Row title={l.title} en={l.en} />
             </a>
           </li>
         ))}
         {video && (
           <li>
             <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className={rowClass}>
-              <Row title={open ? "영상 닫기" : "15초 영상 보기"} />
+              <Row title={open ? "영상 닫기" : "15초 영상 보기"} en="A short film, fifteen seconds." />
             </button>
             {open && (
               <div className="pb-5">

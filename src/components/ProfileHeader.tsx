@@ -10,6 +10,9 @@ export default function ProfileHeader({ name, bio, logo, stats = [] }: Props) {
         <h1 className="text-[28px] font-extrabold leading-none text-heading">{name}</h1>
       </div>
       <p className="mt-4 text-[17px] font-semibold leading-snug text-ink">{bio}</p>
+      <p lang="en" className="mt-0.5 font-serif text-[15px] italic text-muted">
+        For the ones who sit the longest.
+      </p>
       {stats.length > 0 && (
         <p className="mt-1 text-[15px] text-muted">
           {stats.map((s, i) => (

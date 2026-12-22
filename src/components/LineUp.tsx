@@ -40,9 +40,9 @@ export default function LineUp({ items }: { items: Profile["lineup"] }) {
   if (items.length === 0) return null;
   return (
     <section className="mt-16" aria-labelledby="lineup-title">
-      <p lang="en" className="reveal mb-2 text-[12px] font-bold tracking-[0.22em] text-point">LINE UP — FIND YOUR CHAIR</p>
-      <SectionTitle id="lineup-title">다섯 가지 중에, 내 의자는?</SectionTitle>
-      <p className="reveal mt-1.5 text-[15px] text-muted">같은 자리여도 어울리는 의자는 다르니까</p>
+      <SectionTitle id="lineup-title" en="LINE UP — FIND YOUR CHAIR" sub="같은 자리여도 어울리는 의자는 다르니까">
+        다섯 가지 중에, 내 의자는?
+      </SectionTitle>
       <ul className="reveal -mx-5 mt-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {items.map((it, i) => (
           <li key={it.name} className="w-[220px] flex-none snap-start">
