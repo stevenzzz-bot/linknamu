@@ -124,7 +124,7 @@ export const profile: Profile = {
   name: "나의자랑",
   bio: "오래 앉는 사람을 위한 메쉬 의자",
   logo: "/logo-mark.png",
-  hero: { src: "/hero-highback-front.jpg", alt: "하얀 책상 옆에 놓인 그레이 하이백 메쉬 의자 앞모습", label: "하이백" },
+  hero: { src: "/hero-highback-black.jpg", alt: "강이 보이는 창가 책상 옆에 놓인 블랙 하이백 메쉬 의자", label: "하이백" },
   // 프로필 아래 한 줄 요약 ("100대 납품"은 아래 납품 현장 영역에서 보여준다)
   stats: [
     { value: "5년", label: "무상 보증" },
