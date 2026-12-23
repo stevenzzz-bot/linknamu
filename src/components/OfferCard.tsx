@@ -48,7 +48,7 @@ export default function OfferCard({ link }: { link: LinkItem & { offer: Offer } 
         {[o.shipping, ...o.perks].filter(Boolean).join(" · ")}
       </span>
 
-      {o.arrival && <ShipTimer arrival={o.arrival} />}
+      {o.arrival && <ShipTimer arrival={o.arrival} closedDays={o.closedDays} />}
 
       <span className="mt-5 flex min-h-[58px] items-center justify-center rounded-brand bg-point text-[17px] font-extrabold text-black transition group-hover:brightness-105 motion-reduce:transition-none">
         {o.cta}

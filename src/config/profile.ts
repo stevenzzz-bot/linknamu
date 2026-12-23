@@ -28,6 +28,8 @@ export type LinkItem = {
     shipping?: string;
     /** 당일 출고 타이머 아래 도착 통계 문구 (사장님 제공 통계) */
     arrival?: string;
+    /** 출고를 쉬는 공휴일. 이 날은 타이머가 다음 출고일을 안내한다 (date 는 "2026-12-25" 형식) */
+    closedDays?: { date: string; note: string }[];
     /** 리뷰·구매 적립을 뺀 체감가 (조건부라 작게 표시) */
     effective?: string;
     /** 체감가에 포함된 적립 설명 (작게 표시) */
@@ -157,6 +159,10 @@ export const profile: Profile = {
         effective: "73,012원",
         effectiveNote: "알림받기·리뷰 적립 5,788원 포함",
         arrival: "내일 98% 도착",
+        closedDays: [
+          { date: "2026-12-25", note: "크리스마스는 쉬어요" },
+          { date: "2027-01-01", note: "1월 1일은 쉬어요" },
+        ],
         perks: ["5년 무상 A/S"],
         cta: "스마트스토어에서 구매하기",
       },
