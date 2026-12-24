@@ -48,10 +48,17 @@ export default function OfferCard({ link }: { link: LinkItem & { offer: Offer } 
         {[o.shipping, ...o.perks].filter(Boolean).join(" · ")}
       </span>
 
-      {o.arrival && <ShipTimer arrival={o.arrival} closedDays={o.closedDays} />}
+      {o.incoming ? (
+        <span className="mt-4 block border-t border-white/15 pt-4">
+          <span className="block text-[15px] font-semibold text-white">{o.incoming}</span>
+          <span className="mt-1 block text-[13px] text-white/65">지금은 품절이에요. 스토어에서 미리 볼 수 있어요</span>
+        </span>
+      ) : (
+        o.arrival && <ShipTimer arrival={o.arrival} closedDays={o.closedDays} />
+      )}
 
       <span className="mt-5 flex min-h-[58px] items-center justify-center rounded-brand bg-point text-[17px] font-extrabold text-black transition group-hover:brightness-105 motion-reduce:transition-none">
-        {o.cta}
+        {o.incoming ? "스마트스토어에서 보기" : o.cta}
       </span>
     </a>
   );

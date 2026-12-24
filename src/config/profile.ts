@@ -28,6 +28,8 @@ export type LinkItem = {
     shipping?: string;
     /** 출고 타이머 아래 도착 통계 (사장님 제공). 앞에 "내일" 또는 "출고 다음 날"이 붙는다 */
     arrival?: string;
+    /** 품절일 때 입고 시기 (예: 1월 중순 입고 예정). 적으면 출고 타이머 대신 이 말이 나오고 버튼도 "보기"로 바뀐다 */
+    incoming?: string;
     /** 출고를 쉬는 공휴일. 이 날은 타이머가 다음 출고일을 안내한다 (date 는 "2026-12-25" 형식) */
     closedDays?: { date: string; note: string }[];
     /** 리뷰·구매 적립을 뺀 체감가 (조건부라 작게 표시) */
@@ -100,7 +102,8 @@ export type Profile = {
     /** 사진 아래쪽 한국어 감성 한 줄 (인스타 카드 문장에서) */
     line: string;
     linkId: string;
-    colors: { name: string; swatch: string; price: string; src: string }[];
+    /** incoming: 이 색이 품절일 때 입고 시기. 들어오면 지운다 */
+    colors: { name: string; swatch: string; price: string; src: string; incoming?: string }[];
   }[];
   /** 스마트스토어 리뷰 키워드 (스토어 리뷰 화면의 태그 그대로) */
   reviewTags: string[];
@@ -141,8 +144,9 @@ export const profile: Profile = {
   lineup: [
     { name: "레더", en: "LEATHER", desc: "카멜 컬러", line: "방 분위기를\n바꾸고 싶다면", src: "/lineup/leather-2.jpg", price: "259,900원", incoming: INCOMING, linkId: "leather" },
     { name: "릴렉스 프로", en: "RELAX PRO", desc: "발받침 + 마사지", line: "쉴 땐 발까지\n올려두세요", src: "/lineup/relax-pro-2.jpg", price: "369,900원", incoming: INCOMING, linkId: "relax-pro" },
-    { name: "핏", en: "FIT", desc: "검정 메쉬", line: "방이 답답해 보일까\n걱정이라면", src: "/lineup/fit-2.jpg", price: "169,900원", incoming: INCOMING, linkId: "fit" },
-    { name: "듀얼", en: "DUAL", desc: "나뉜 등받이", line: "등과 허리를\n따로 받쳐 주는", src: "/lineup/dual-2.jpg", price: "149,900원", incoming: INCOMING, linkId: "dual" },
+    // 핏 = 등받이가 위아래로 나뉜 의자, 듀얼 = 허리 받침이 좌우로 나뉜 의자 (대량 견적 사이트·상세페이지와 같은 기준)
+    { name: "핏", en: "FIT", desc: "나뉜 등받이", line: "등과 허리를\n따로 받쳐 주는", src: "/lineup/fit-3.jpg", price: "169,900원", incoming: INCOMING, linkId: "fit" },
+    { name: "듀얼", en: "DUAL", desc: "나뉜 허리 받침", line: "방이 답답해 보일까\n걱정이라면", src: "/lineup/dual-3.jpg", price: "149,900원", incoming: INCOMING, linkId: "dual" },
     { name: "릴렉스", en: "RELAX", desc: "허리 마사지", line: "오래 앉는 날엔\n허리 받침을", src: "/lineup/relax-2.jpg", price: "249,900원", incoming: INCOMING, linkId: "relax" },
   ],
   links: [

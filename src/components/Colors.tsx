@@ -52,6 +52,7 @@ function ProductPick({ p }: { p: Product }) {
         <span className="mt-3 block text-lg font-extrabold leading-tight text-heading">{p.name}</span>
         <span className="mt-0.5 block text-sm text-muted">{c.name}</span>
         <span className="block text-[15px] font-semibold text-ink">{c.price}</span>
+        {c.incoming && <span className="block text-sm text-muted">{c.incoming}</span>}
       </a>
       <div className="-ml-2.5 mt-1 flex items-center" role="radiogroup" aria-label={`${p.name} 색상`}>
         {p.colors.map((col, k) => (
