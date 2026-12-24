@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { links, socials } from "@/lib/links";
 import { getClickStats, getVisitStats } from "@/lib/clicks";
-import { SOURCE_LABELS } from "@/lib/source";
+import { sourceLabel } from "@/lib/source";
 
 /**
  * 사장님 전용 클릭 통계 — /stats?key=<STATS_KEY>
@@ -111,7 +111,7 @@ export default async function StatsPage({ searchParams }: { searchParams: { key?
           )}
           {sources.map((r) => (
             <tr key={r.src}>
-              <td className="px-4 py-3 font-semibold">{SOURCE_LABELS[r.src] ?? r.src}</td>
+              <td className="px-4 py-3 font-semibold">{sourceLabel(r.src)}</td>
               <td className="px-2 py-3 text-right tabular-nums">{r.visits.toLocaleString("ko-KR")}</td>
               <td className="px-2 py-3 text-right tabular-nums">{r.clicks.toLocaleString("ko-KR")}</td>
               <td className="px-4 py-3 text-right tabular-nums text-muted">{rate(r.clicks, r.visits)}</td>

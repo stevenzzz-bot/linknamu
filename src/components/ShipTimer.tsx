@@ -12,6 +12,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
  * 마감 뒤나 쉬는 날에는 숫자 없이 다음 출고일만 알려준다.
  * 매일 실제 마감 시각 기준이라 들어올 때마다 리셋되는 가짜 타이머가 아니다.
  * 출고일은 일~금. 쉬는 공휴일은 profile.ts 의 closedDays 에 적는다.
+ * 도착 통계는 "출고 다음 날" 기준이라, 오늘 출고할 때만 "내일"이라고 말한다.
  */
 export default function ShipTimer({ arrival, closedDays }: { arrival: string; closedDays?: ClosedDay[] }) {
   const [s, setS] = useState<Shipment | null>(null);
@@ -25,9 +26,10 @@ export default function ShipTimer({ arrival, closedDays }: { arrival: string; cl
 
   const today = s?.inDays === 0;
   const label = !s || today ? "당일 출고 마감까지" : `지금 주문하면 ${s.inDays === 1 ? "내일" : `${DAY[s.wd]}요일`} 출고`;
-  // 휴무가 걸린 날에는 "내일 도착" 대신 휴무 안내를 보여준다
   const rule = "오후 2시 전 주문 당일 출고";
-  const detail = !s?.note ? `${rule} · ${arrival}` : today ? `${rule} · ${s.note}` : s.note;
+  // 휴무가 걸린 날에는 도착 통계 대신 휴무 안내를 보여준다
+  const detail =
+    !s || today ? `${rule} · ${s?.note ?? `내일 ${arrival}`}` : (s.note ?? `출고 다음 날 ${arrival}`);
 
   return (
     <span className="mt-4 block border-t border-white/15 pt-4" aria-live="off">

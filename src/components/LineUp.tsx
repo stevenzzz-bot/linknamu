@@ -37,6 +37,12 @@ function Card({ it, n }: { it: Item; n: number }) {
           <b className="font-bold text-white">{it.name}</b>
           {it.desc && <span>· {it.desc}</span>}
         </span>
+        {(it.price || it.incoming) && (
+          <span className="mt-0.5 flex items-center gap-1.5 text-[13px] text-white/80">
+            {it.price && <b className="font-bold text-white">{it.price}</b>}
+            {it.incoming && <span>{it.price && "· "}{it.incoming}</span>}
+          </span>
+        )}
       </span>
     </span>
   );
@@ -45,10 +51,14 @@ function Card({ it, n }: { it: Item; n: number }) {
 /** 하이백 말고도 고를 의자가 있다는 걸 보여주는 가로 줄 (옆으로 넘겨 본다) */
 export default function LineUp({ items }: { items: Profile["lineup"] }) {
   if (items.length === 0) return null;
+  const incoming = items.find((it) => it.incoming)?.incoming;
   return (
     <section className="mt-14" aria-labelledby="lineup-title">
       <SectionTitle id="lineup-title">다섯 가지 중에, 내 의자는?</SectionTitle>
       <p className="reveal mt-1.5 text-[15px] text-muted">같은 자리여도 어울리는 의자는 다르니까</p>
+      {incoming && (
+        <p className="reveal mt-1 text-[15px] font-bold text-heading">신제품 · {incoming} 예정, 지금은 미리 보기</p>
+      )}
       <ul className="reveal -mx-5 mt-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {items.map((it, i) => (
           <li key={it.name} className="w-[220px] flex-none snap-start">
@@ -57,7 +67,7 @@ export default function LineUp({ items }: { items: Profile["lineup"] }) {
                 href={`/go/${encodeURIComponent(it.linkId)}`}
                 target="_blank"
                 rel="nofollow noopener noreferrer"
-                aria-label={`${it.name} 의자 보러 가기`}
+                aria-label={[`${it.name} 의자`, it.price, it.incoming, "보러 가기"].filter(Boolean).join(", ")}
                 className="group block rounded-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
               >
                 <Card it={it} n={i + 1} />

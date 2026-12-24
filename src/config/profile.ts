@@ -26,7 +26,7 @@ export type LinkItem = {
     now: string;
     /** 가격 바로 옆에 붙는 배송 문구 (예: 무료배송) */
     shipping?: string;
-    /** 당일 출고 타이머 아래 도착 통계 문구 (사장님 제공 통계) */
+    /** 출고 타이머 아래 도착 통계 (사장님 제공). 앞에 "내일" 또는 "출고 다음 날"이 붙는다 */
     arrival?: string;
     /** 출고를 쉬는 공휴일. 이 날은 타이머가 다음 출고일을 안내한다 (date 는 "2026-12-25" 형식) */
     closedDays?: { date: string; note: string }[];
@@ -75,6 +75,10 @@ export type Profile = {
     /** 사진 왼쪽 위 영어 이름 (예: FIT) */
     en: string;
     src: string;
+    /** 판매가 (네이버·쿠팡 같은 값) */
+    price?: string;
+    /** 아직 안 들어온 의자의 입고 시기. 들어오면 지운다 */
+    incoming?: string;
     /** links 의 id. 없으면 누를 수 없고 "준비 중" 으로 보인다 (스토어 전시 중지 상품) */
     linkId?: string;
   }[];
@@ -119,6 +123,9 @@ export type Profile = {
 
 const STORE_ADDRESS = "경기도 수원시 팔달구 세지로 420";
 
+/** 신제품 입고 시기 — 날짜가 정해지면 여기만 고친다. 들어오면 "" 로 비우면 화면에서 사라진다 */
+const INCOMING = "1월 중순 입고";
+
 export const profile: Profile = {
   siteUrl: "https://mychairkr.vercel.app",
   name: "나의자랑",
@@ -132,11 +139,11 @@ export const profile: Profile = {
   ],
   // 상품이 전시 중지되면 linkId 를 지워 "준비 중"으로 바꾼다 (누르면 판매 안 함 화면이 나오므로)
   lineup: [
-    { name: "레더", en: "LEATHER", desc: "카멜 컬러", line: "방 분위기를\n바꾸고 싶다면", src: "/lineup/leather-2.jpg", linkId: "leather" },
-    { name: "릴렉스 프로", en: "RELAX PRO", desc: "발받침 + 마사지", line: "쉴 땐 발까지\n올려두세요", src: "/lineup/relax-pro-2.jpg", linkId: "relax-pro" },
-    { name: "핏", en: "FIT", desc: "검정 메쉬", line: "방이 답답해 보일까\n걱정이라면", src: "/lineup/fit-2.jpg", linkId: "fit" },
-    { name: "듀얼", en: "DUAL", desc: "나뉜 등받이", line: "등과 허리를\n따로 받쳐 주는", src: "/lineup/dual-2.jpg", linkId: "dual" },
-    { name: "릴렉스", en: "RELAX", desc: "허리 마사지", line: "오래 앉는 날엔\n허리 받침을", src: "/lineup/relax-2.jpg", linkId: "relax" },
+    { name: "레더", en: "LEATHER", desc: "카멜 컬러", line: "방 분위기를\n바꾸고 싶다면", src: "/lineup/leather-2.jpg", price: "259,900원", incoming: INCOMING, linkId: "leather" },
+    { name: "릴렉스 프로", en: "RELAX PRO", desc: "발받침 + 마사지", line: "쉴 땐 발까지\n올려두세요", src: "/lineup/relax-pro-2.jpg", price: "369,900원", incoming: INCOMING, linkId: "relax-pro" },
+    { name: "핏", en: "FIT", desc: "검정 메쉬", line: "방이 답답해 보일까\n걱정이라면", src: "/lineup/fit-2.jpg", price: "169,900원", incoming: INCOMING, linkId: "fit" },
+    { name: "듀얼", en: "DUAL", desc: "나뉜 등받이", line: "등과 허리를\n따로 받쳐 주는", src: "/lineup/dual-2.jpg", price: "149,900원", incoming: INCOMING, linkId: "dual" },
+    { name: "릴렉스", en: "RELAX", desc: "허리 마사지", line: "오래 앉는 날엔\n허리 받침을", src: "/lineup/relax-2.jpg", price: "249,900원", incoming: INCOMING, linkId: "relax" },
   ],
   links: [
     {
@@ -158,10 +165,16 @@ export const profile: Profile = {
         // 스토어 상세 이미지 기준: 판매가 78,800 - 적립 5,788(포토리뷰 2,000·한달리뷰 2,000·알림받기 1,000·구매 1% 788)
         effective: "73,012원",
         effectiveNote: "알림받기·리뷰 적립 5,788원 포함",
-        arrival: "내일 98% 도착",
+        arrival: "98% 도착",
+        // 토요일은 원래 쉬는 날이라 적지 않아도 된다. 단, 연휴에 낀 토요일은 적어야 전날 "내일 도착"이 안 나온다
         closedDays: [
           { date: "2026-12-25", note: "크리스마스는 쉬어요" },
           { date: "2027-01-01", note: "1월 1일은 쉬어요" },
+          { date: "2027-02-06", note: "설 연휴는 쉬어요" },
+          { date: "2027-02-07", note: "설 연휴는 쉬어요" },
+          { date: "2027-02-08", note: "설 연휴는 쉬어요" },
+          { date: "2027-02-09", note: "설 연휴는 쉬어요" },
+          { date: "2027-03-01", note: "삼일절은 쉬어요" },
         ],
         perks: ["5년 무상 A/S"],
         cta: "스마트스토어에서 구매하기",
