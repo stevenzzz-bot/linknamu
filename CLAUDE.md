@@ -11,5 +11,8 @@ Linktree처럼 내 모든 링크를 한 페이지에 모아두고 하나의 URL�
 - 환경 변수는 `.env.local`에 저장 (절대 커밋하지 않음) — 키 목록은 `.env.example`
 - 모바일 우선 반응형 디자인 (Tailwind 기본 클래스 = 모바일, `sm:` 이상으로 확장)
 
+## 글 쓸 때 규칙
+- 티스토리 블로그 원고에는 대량 견적 사이트(B2B) 링크를 꼭 넣는다: https://mychairkr.netlify.app
+
 ## 확인 명령
 `npm run typecheck && npm run lint && npm run build`

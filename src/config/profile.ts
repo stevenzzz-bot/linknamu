@@ -129,7 +129,7 @@ export type Profile = {
 const STORE_ADDRESS = "경기도 수원시 팔달구 세지로 420";
 
 /** 신제품 입고 시기 — 날짜가 정해지면 여기만 고친다 ("예정"은 화면에서 붙으니 쓰지 않는다). 들어오면 "" 로 비운다 */
-const INCOMING = "1월 중순 입고";
+const INCOMING = "1월 초 입고";
 
 export const profile: Profile = {
   siteUrl: "https://mychairkr.vercel.app",
