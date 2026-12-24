@@ -12,7 +12,7 @@ export type Shipment = {
   inDays: number;
   /** 출고 요일 (0=일 … 6=토) */
   wd: number;
-  /** 휴무 안내 — 출고일 전에 휴무가 끼었거나, 내일이 휴무일 때만 있다 */
+  /** 휴무 안내 — 오늘부터 도착 예정일(출고 다음 날) 사이에 휴무가 있을 때만 있다 */
   note?: string;
 };
 
@@ -29,7 +29,7 @@ export function nextShipment(now: number, closedDays: ClosedDay[] = []): Shipmen
   while (closed(d) || !SHIP_DAYS.includes(day(d).getUTCDay())) d++;
 
   let note: string | undefined;
-  for (let i = 0; i <= Math.max(d, 1) && !note; i++) note = closed(i)?.note;
+  for (let i = 0; i <= d + 1 && !note; i++) note = closed(i)?.note;
 
   return { left: CUTOFF - secs, inDays: d, wd: day(d).getUTCDay(), note };
 }

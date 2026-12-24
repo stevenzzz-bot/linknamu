@@ -56,7 +56,11 @@ export async function GET(req: Request, { params }: { params: { id: string } }) 
   }
   const ua = req.headers.get("user-agent") ?? "";
   if (!isBot(ua)) {
-    await incrementClick(link.id, normalizeSource(new URL(req.url).searchParams.get("from")));
+    // 집계가 늦어도 손님은 3초 넘게 기다리지 않는다
+    await Promise.race([
+      incrementClick(link.id, normalizeSource(new URL(req.url).searchParams.get("from"))),
+      new Promise((done) => setTimeout(done, 3000)),
+    ]);
   }
 
   // 이미 네이버 앱 안이면 그대로 이동

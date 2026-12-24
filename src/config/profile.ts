@@ -6,6 +6,8 @@
  */
 import type { BrandMarkName } from "@/components/BrandMark";
 import type { IconName } from "@/components/Icon";
+import { HOLIDAYS } from "@/config/holidays";
+import type { ClosedDay } from "@/lib/shipping";
 
 export type LinkItem = {
   id: string;
@@ -30,8 +32,8 @@ export type LinkItem = {
     arrival?: string;
     /** 품절일 때 입고 시기 (예: 1월 중순 입고 예정). 적으면 출고 타이머 대신 이 말이 나오고 버튼도 "보기"로 바뀐다 */
     incoming?: string;
-    /** 출고를 쉬는 공휴일. 이 날은 타이머가 다음 출고일을 안내한다 (date 는 "2026-12-25" 형식) */
-    closedDays?: { date: string; note: string }[];
+    /** 출고를 쉬는 공휴일. 이 날은 타이머가 다음 출고일을 안내한다 */
+    closedDays?: ClosedDay[];
     /** 리뷰·구매 적립을 뺀 체감가 (조건부라 작게 표시) */
     effective?: string;
     /** 체감가에 포함된 적립 설명 (작게 표시) */
@@ -126,7 +128,7 @@ export type Profile = {
 
 const STORE_ADDRESS = "경기도 수원시 팔달구 세지로 420";
 
-/** 신제품 입고 시기 — 날짜가 정해지면 여기만 고친다. 들어오면 "" 로 비우면 화면에서 사라진다 */
+/** 신제품 입고 시기 — 날짜가 정해지면 여기만 고친다 ("예정"은 화면에서 붙으니 쓰지 않는다). 들어오면 "" 로 비운다 */
 const INCOMING = "1월 중순 입고";
 
 export const profile: Profile = {
@@ -170,16 +172,7 @@ export const profile: Profile = {
         effective: "73,012원",
         effectiveNote: "알림받기·리뷰 적립 5,788원 포함",
         arrival: "98% 도착",
-        // 토요일은 원래 쉬는 날이라 적지 않아도 된다. 단, 연휴에 낀 토요일은 적어야 전날 "내일 도착"이 안 나온다
-        closedDays: [
-          { date: "2026-12-25", note: "크리스마스는 쉬어요" },
-          { date: "2027-01-01", note: "1월 1일은 쉬어요" },
-          { date: "2027-02-06", note: "설 연휴는 쉬어요" },
-          { date: "2027-02-07", note: "설 연휴는 쉬어요" },
-          { date: "2027-02-08", note: "설 연휴는 쉬어요" },
-          { date: "2027-02-09", note: "설 연휴는 쉬어요" },
-          { date: "2027-03-01", note: "삼일절은 쉬어요" },
-        ],
+        closedDays: HOLIDAYS,
         perks: ["5년 무상 A/S"],
         cta: "스마트스토어에서 구매하기",
       },

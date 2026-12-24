@@ -25,11 +25,19 @@ export default function ShipTimer({ arrival, closedDays }: { arrival: string; cl
   }, [closedDays]);
 
   const today = s?.inDays === 0;
-  const label = !s || today ? "당일 출고 마감까지" : `지금 주문하면 ${s.inDays === 1 ? "내일" : `${DAY[s.wd]}요일`} 출고`;
   const rule = "오후 2시 전 주문 당일 출고";
+  // 시각을 아직 모를 때(화면이 막 열렸을 때)는 언제 봐도 맞는 말만 한다
+  const label = !s
+    ? rule
+    : today
+      ? "당일 출고 마감까지"
+      : `지금 주문하면 ${s.inDays === 1 ? "내일" : `${DAY[s.wd]}요일`} 출고`;
   // 휴무가 걸린 날에는 도착 통계 대신 휴무 안내를 보여준다
-  const detail =
-    !s || today ? `${rule} · ${s?.note ?? `내일 ${arrival}`}` : (s.note ?? `출고 다음 날 ${arrival}`);
+  const detail = !s
+    ? `토·공휴일 휴무 · 출고 다음 날 ${arrival}`
+    : today
+      ? `${rule} · ${s.note ?? `내일 ${arrival}`}`
+      : (s.note ?? `출고 다음 날 ${arrival}`);
 
   return (
     <span className="mt-4 block border-t border-white/15 pt-4" aria-live="off">

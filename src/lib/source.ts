@@ -19,9 +19,9 @@ export const SOURCE_LABELS: Record<string, string> = {
 
 /** 통계 화면에 보여줄 이름. th1227 은 "스레드 12/27 글" */
 export function sourceLabel(src: string): string {
-  const th = /^th(\d{2})(\d{2})$/.exec(src);
+  const th = /^th(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])$/.exec(src);
   if (th) return `스레드 ${Number(th[1])}/${Number(th[2])} 글`;
-  return SOURCE_LABELS[src] ?? src;
+  return Object.hasOwn(SOURCE_LABELS, src) ? SOURCE_LABELS[src] : src;
 }
 
 export function normalizeSource(value: string | null | undefined): string {
