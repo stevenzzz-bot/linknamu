@@ -14,6 +14,8 @@ export const SOURCE_LABELS: Record<string, string> = {
   site: "납품 현장 QR",
   academy: "학원 제안서 QR",
   thnew: "스레드 신제품 글",
+  tistory: "티스토리",
+  letter: "우편 제안서 QR",
   direct: "직접·기타",
 };
 

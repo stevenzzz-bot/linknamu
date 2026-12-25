@@ -297,7 +297,8 @@ export const profile: Profile = {
   features: [
     { icon: "headrest", title: "헤드레스트 조절", desc: "머리와 목을 받쳐줘요" },
     { icon: "lumbar", title: "허리 곡선 등판", desc: "허리에 곡선으로 밀착돼요" },
-    { icon: "armrest", title: "팔걸이 높이 조절", desc: "자세에 맞춰 바꿔 앉아요" },
+    // 하이백 블랙은 팔걸이가 고정형이다 (상세페이지 기준). 그레이만 높이가 바뀐다
+    { icon: "armrest", title: "팔걸이 높이 조절", desc: "그레이만 돼요, 블랙은 고정" },
     { icon: "seat", title: "넓직한 좌판", desc: "엉덩이가 편안해요" },
   ],
   photoReviews: [
