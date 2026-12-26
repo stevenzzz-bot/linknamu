@@ -57,7 +57,7 @@ export default function LineUp({ items }: { items: Profile["lineup"] }) {
       <SectionTitle id="lineup-title">다섯 가지 중에, 내 의자는?</SectionTitle>
       <p className="reveal mt-1.5 text-[15px] text-muted">같은 자리여도 어울리는 의자는 다르니까</p>
       {incoming && (
-        <p className="reveal mt-1 text-[15px] font-bold text-heading">신제품 · {incoming} 예정, 지금은 미리 보기</p>
+        <p className="reveal mt-1 text-[15px] font-bold text-heading">신제품 · {incoming} 예정 · 무료배송</p>
       )}
       <ul className="reveal -mx-5 mt-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {items.map((it, i) => (

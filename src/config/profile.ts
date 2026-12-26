@@ -30,8 +30,10 @@ export type LinkItem = {
     shipping?: string;
     /** 출고 타이머 아래 도착 통계 (사장님 제공). 앞에 "내일" 또는 "출고 다음 날"이 붙는다 */
     arrival?: string;
-    /** 품절일 때 입고 시기 (예: 1월 중순 입고 예정). 적으면 출고 타이머 대신 이 말이 나오고 버튼도 "보기"로 바뀐다 */
+    /** 재고가 없을 때 입고 시기 (예: 1월 중순 입고 예정). 적으면 출고 타이머 대신 이 말이 나온다. 들어오면 지운다 */
     incoming?: string;
+    /** 재고가 없어도 스토어에서 주문은 받는지. true 면 "들어오는 대로 보내 드려요", 아니면 "품절"과 "보기" 버튼으로 바뀐다 */
+    preorder?: boolean;
     /** 출고를 쉬는 공휴일. 이 날은 타이머가 다음 출고일을 안내한다 */
     closedDays?: ClosedDay[];
     /** 리뷰·구매 적립을 뺀 체감가 (조건부라 작게 표시) */
@@ -128,8 +130,8 @@ export type Profile = {
 
 const STORE_ADDRESS = "경기도 수원시 팔달구 세지로 420";
 
-/** 신제품 입고 시기 — 날짜가 정해지면 여기만 고친다 ("예정"은 화면에서 붙으니 쓰지 않는다). 들어오면 "" 로 비운다 */
-const INCOMING = "1월 초 입고";
+/** 신제품과 하이백 입고 시기 (사장님 확인 12/27) — 날짜가 정해지면 여기만 고친다 ("예정"은 화면에서 붙으니 쓰지 않는다). 들어오면 "" 로 비운다 */
+const INCOMING = "1월 중순 입고";
 
 export const profile: Profile = {
   siteUrl: "https://mychairkr.vercel.app",
@@ -171,6 +173,9 @@ export const profile: Profile = {
         // 스토어 상세 이미지 기준: 판매가 78,800 - 적립 5,788(포토리뷰 2,000·한달리뷰 2,000·알림받기 1,000·구매 1% 788)
         effective: "73,012원",
         effectiveNote: "알림받기·리뷰 적립 5,788원 포함",
+        // 하이백은 지금 재고가 없고 주문만 받는다. 들어오면 아래 두 줄과 products 의 incoming 을 지운다
+        incoming: `${INCOMING} 예정`,
+        preorder: true,
         arrival: "98% 도착",
         closedDays: HOLIDAYS,
         perks: ["5년 무상 A/S"],
@@ -297,8 +302,8 @@ export const profile: Profile = {
   features: [
     { icon: "headrest", title: "헤드레스트 조절", desc: "머리와 목을 받쳐줘요" },
     { icon: "lumbar", title: "허리 곡선 등판", desc: "허리에 곡선으로 밀착돼요" },
-    // 하이백 블랙은 팔걸이가 고정형이다 (상세페이지 기준). 그레이만 높이가 바뀐다
-    { icon: "armrest", title: "팔걸이 높이 조절", desc: "그레이만 돼요, 블랙은 고정" },
+    // 하이백은 두 색 다 팔걸이 높이가 바뀐다 (사장님 확인 12/27)
+    { icon: "armrest", title: "팔걸이 높이 조절", desc: "자세에 맞춰 바꿔 앉아요" },
     { icon: "seat", title: "넓직한 좌판", desc: "엉덩이가 편안해요" },
   ],
   photoReviews: [
@@ -338,8 +343,8 @@ export const profile: Profile = {
       line: "매일 앉는 의자니까,\n내 몸에 맞게",
       linkId: "highback",
       colors: [
-        { name: "클라우드 그레이", swatch: "#c9ccce", price: "88,800원", src: "/colors/gray.jpg" },
-        { name: "잉크 블랙", swatch: "#1f1f1f", price: "78,800원", src: "/colors/black.jpg" },
+        { name: "클라우드 그레이", swatch: "#c9ccce", price: "88,800원", src: "/colors/gray.jpg", incoming: INCOMING },
+        { name: "잉크 블랙", swatch: "#1f1f1f", price: "78,800원", src: "/colors/black.jpg", incoming: INCOMING },
       ],
     },
     {
