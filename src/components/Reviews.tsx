@@ -16,7 +16,7 @@ export default function Reviews({ photos = [] }: { photos?: Profile["photoReview
         </span>
       </div>
       <ul
-        className="reveal -mx-5 mt-4 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="reveal -mx-5 mt-4 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:pb-3 sm:[scrollbar-width:thin] [&::-webkit-scrollbar]:hidden"
         aria-label="구매자 사진 리뷰 (옆으로 넘겨보세요)"
       >
         {photos.map((p) => (

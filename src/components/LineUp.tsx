@@ -59,7 +59,7 @@ export default function LineUp({ items }: { items: Profile["lineup"] }) {
       {incoming && (
         <p className="reveal mt-1 text-[15px] font-bold text-heading">신제품 · {incoming} 예정 · 무료배송</p>
       )}
-      <ul className="reveal -mx-5 mt-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <ul className="reveal -mx-5 mt-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:pb-3 sm:[scrollbar-width:thin] [&::-webkit-scrollbar]:hidden">
         {items.map((it, i) => (
           <li key={it.name} className="w-[220px] flex-none snap-start">
             {it.linkId ? (

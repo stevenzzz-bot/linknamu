@@ -28,6 +28,8 @@ export default function SiteFooter({ contact, business }: Props) {
         {business.name} · 대표 {business.owner} · 사업자등록번호 {business.registrationNo}
         <br />
         {business.address}
+        <br />
+        제품 사진의 배경은 연출한 이미지입니다
       </address>
     </footer>
   );

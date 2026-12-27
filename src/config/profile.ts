@@ -174,7 +174,7 @@ export const profile: Profile = {
         effective: "73,012원",
         effectiveNote: "알림받기·리뷰 적립 5,788원 포함",
         // 하이백은 지금 재고가 없고 주문만 받는다. 들어오면 아래 두 줄과 products 의 incoming 을 지운다
-        incoming: `${INCOMING} 예정`,
+        incoming: INCOMING && `${INCOMING} 예정`,
         preorder: true,
         arrival: "98% 도착",
         closedDays: HOLIDAYS,
@@ -213,8 +213,8 @@ export const profile: Profile = {
       id: "visit",
       mark: "naver-map",
       placement: "grid",
-      short: "매장 방문",
-      title: "수원 매장에서 앉아보기",
+      short: "방문 예약제",
+      title: "수원에서 앉아보기 (예약제)",
       url: `https://map.naver.com/p/search/${encodeURIComponent(STORE_ADDRESS)}`,
     },
     {
