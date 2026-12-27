@@ -13,6 +13,7 @@ Linktree처럼 내 모든 링크를 한 페이지에 모아두고 하나의 URL�
 
 ## 글 쓸 때 규칙
 - 티스토리 블로그 원고에는 대량 견적 사이트(B2B) 링크를 꼭 넣는다: https://mychairkr.netlify.app
+- 브랜드 소개는 "사무용 의자 브랜드 나의자랑", 우리를 가리킬 때는 "저희"로 쓴다. 운영 규모 이야기는 쓰지 않는다.
 
 ## 확인 명령
 `npm run typecheck && npm run lint && npm run build`
